@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAPA PM</title>
+
+    <!-- Fuente Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --gris-texto: #000000;
+            --gris-fondo: #ededed;
+            --rojo-linea: #B03030;
+            --azul-sub: #0A8FD8;
+            --naranja: #e14b05;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: rgb(255, 255, 255);
+        }
+
+        /* -------------------- MENÚ DERECHA -------------------- */
+        nav.menu {
+            display: flex;
+            justify-content: flex-end;
+            gap: 40px;
+            padding: 20px 40px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav.menu a {
+            text-decoration: none;
+            color: var(--gris-texto);
+            padding: 10px 15px;
+            font-size: 18px;
+            font-weight: 400;
+            position: relative;
+            transition: 0.2s ease;
+        }
+
+        nav.menu a:hover {
+            background: #f4f4f4;
+        }
+
+        nav.menu a.activo::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 100%;
+            height: 3px;
+            background: var(--rojo-linea);
+        }
+
+        /* -------------------- BANNER -------------------- */
+        .hero-banner {
+            width: 100%;
+            height: 280px;
+            background-image: url(Imagen10.jpg);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-text {
+            color: white;
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            margin: 0;
+            font-size: 45px;
+            font-weight: 700;
+        }
+
+        .hero-text h2 {
+            margin: 5px 0;
+            color: var(--rojo-linea);
+            font-size: 24px;
+        }
+
+        .hero-text h3 {
+            margin-top: 5px;
+            color: var(--naranja);
+            font-size: 20px;
+        }
+
+        /* -------------------- SECCIONES -------------------- */
+        section {
+            padding: 40px 60px;
+        }
+
+        section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--gris-texto);
+        }
+
+        p {
+            text-align: justify;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* -------------------- ESTILO "INTRODUCCIÓN" -------------------- */
+        #introduccion h2 {
+            color: var(--rojo-linea);
+        }
+
+        #introduccion p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Centrar y reducir ancho del texto en Introducción */
+        #introduccion {
+            max-width: 1100px;
+            /* controla qué tan ancho será el texto */
+            margin: 0 auto;
+            /* centra horizontalmente */
+            text-align: justify;
+            /* mantiene formato elegante */
+        }
+
+        /* -------------------- COLOR ESPECIAL PARA "CONTENIDO" -------------------- */
+        #contenido h2 {
+            color: var(--rojo-linea);
+        }
+
+        #contenido p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Centrar y reducir ancho del texto */
+        #contenido {
+            max-width: 1100px;
+            /* controla qué tan ancho será el texto */
+            margin: 0 auto;
+            /* centra horizontalmente */
+            text-align: justify;
+            /* mantiene formato elegante */
+        }
+
+        /* -------------------- Fuentes de consulta -------------------- */
+        #fuentes {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        #fuentes p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Centrar y reducir ancho del texto */
+        #fuentes {
+            max-width: 1100px;
+            /* controla qué tan ancho será el texto */
+            margin: 0 auto;
+            /* centra horizontalmente */
+            text-align: justify;
+            /* mantiene formato elegante */
+        }
+
+        /* -------------------- MARGENES -------------------- */
+        #introduccion,
+        #contenido,
+        #actividades,
+        #fuentes {
+            padding-left: 60px;
+            padding-right: 60px;
+        }
+
+        /*-------------------TABLA PRODUCTOS----------------*/
+        .tab-container {
+            width: 70%;
+            margin: 0 auto;
+            margin-top: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .tab-button {
+            padding: 8px 16px;
+            cursor: pointer;
+            background: #eee;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            border-radius: 5px;
+        }
+
+        .tab-button.active {
+            background: white;
+            font-weight: bold;
+            border-bottom: 2px solid #B03030;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .col {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .col img {
+            width: 110px;
+            margin-top: 8px;
+        }
+
+        /*------------------EVALUACION-----------------------*/
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            margin-top: 15px;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            width: 90%;
+            max-width: 900px;
+            margin: 60px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+
+            /* SCROLL PARA QUE EL CUESTIONARIO SE PUEDA DESLIZAR */
+            max-height: 80vh;
+            /* altura máxima del modal */
+            overflow-y: auto;
+            /* activa la barra de desplazamiento vertical */
+        }
+
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        ol li {
+            margin-bottom: 12px;
+        }
+
+        /*----------------------ecuaciones-------------*/
+        .var {
+            position: relative;
+            cursor: help;
+            padding: 0 3px;
+        }
+
+        .var:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            top: -38px;
+            left: 0;
+            background: #333;
+            color: white;
+            padding: 6px 10px;
+            font-size: 13px;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+
+        /*-----------------------cuadro ejercicio-------------------*/
+        .sliding-panel-section {
+            max-width: 900px;
+            margin: 0px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .panel-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background-color: #3498db;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .toggle-btn.rotated {
+            transform: rotate(180deg);
+        }
+
+        .panel-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+
+        .panel-content.expanded {
+            max-height: 2000px;
+            padding: 20px;
+        }
+
+        .problem-data {
+            margin-bottom: 25px;
+        }
+
+        .problem-data h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 8px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .data-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .data-value {
+            color: #e74c3c;
+            font-weight: 500;
+        }
+
+        .solution-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .step h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .step p {
+            margin-bottom: 10px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .equation {
+            background-color: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: "Times New Roman", serif;
+            font-style: italic;
+            text-align: center;
+            border-left: 4px solid #2ecc71;
+        }
+
+        @media (max-width: 768px) {
+            .sliding-panel-section {
+                margin: 20px auto;
+            }
+
+            .panel-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-content.expanded {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- -------------------- MENÚ -------------------- -->
+    <nav class="menu">
+        <a href="#home" class="activo">Home</a>
+        <a href="#introduccion">Introducción</a>
+        <a href="#contenido">Contenido</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#fuentes">Fuentes</a>
+    </nav>
+
+    <!-- -------------------- HOME/BANNER -------------------- -->
+    <section id="home">
+        <div class="hero-banner">
+            <div class="hero-text">
+                <h1>Operaciones No Convencionales de Corte</h1>
+                <h2>Ingeniería Mecánica e Industrial</h2>
+                <h3>Manufactura II</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- -------------------- INTRODUCCIÓN -------------------- -->
+    <section id="introduccion">
+        <h2>Introducción</h2>
+
+        <p>
+            Son muy conocidos y aplicados en la industria los métodos tradicionales de corte como lo sería el torneado,
+            taladrado, fresado, entre otros ejemplos, pero existen y son utilizados otros métodos catalogados como
+            Operaciones no convencionales de corte los cuales eliminan material a partir de diversas técnicas que
+            incluyen
+            la energía mecánica, térmica, eléctrica o química, esto es por necesidades producidas desde la segunda
+            guerra
+            mundial en respuesta a diversas necesidades como la de maquinar metales o no metales recién descubierto que
+            no
+            pueden ser maquinados con los métodos convencionales, la necesidad de obtener formas o geometrías más
+            complejas
+            que tampoco se podrían hacer con los métodos convencionales de corte, además con los métodos que se
+            mencionaran
+            pueden evitarse que se dañen los materiales durante el proceso de maquinado.
+        </p>
+
+        <p>
+            Muchos de estos métodos de corte están relacionados con industrias como la aeroespacial o la electrónica,
+            donde los dispositivos, aparatos o instrumentos son mucho más complejos, que se diseñan para fines
+            específicos
+            y para que realicen tareas más complejas sin que se dañen los materiales.
+        </p>
+
+        <p>
+            Los procesos no convencionales de corte se suelen clasificar de acuerdo con la forma en que la energía se
+            emplea
+            para la remoción del material, de ahí que se muestren 4 tipos:
+            • Mecánicos
+            • Eléctricos
+            • Térmicos
+            • Químicos
+        </p>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen1.jpg" alt="La cápsula Crew Dragon se acopló a Estación Espacial Internacional"
+                style="max-width: 100%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    Jonathan Amos. (2020). [Ilustración]. La cápsula Crew Dragon se acopló a Estación Espacial
+                    Internacional. Recuperado de https://www.bbc.com/mundo/noticias-52815468
+                </small>
+            </figcaption>
+        </figure>
+
+    </section>
+
+    <!-- -------------------- CONTENIDO -------------------- -->
+    <section id="contenido">
+        <h2>Contenido</h2>
+
+        <h2 style="text-align:left; color: #B03030;font-size: 25px;">
+            Procesos de Energía Mecánica
+        </h2 style>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Maquinado Ultrasónico
+        </h2 style>
+
+        <p>
+            El maquinado ultrasónico es un procedimiento que usa partículas abrasivas dentro de una mezcla líquida,
+            impulsadas a gran velocidad sobre una pieza, donde una herramienta vibra con un movimiento corto (alrededor
+            de 0.075 mm) y una frecuencia elevada (cerca de 20 000 Hz). La herramienta se mueve de forma vertical a la
+            superficie de la pieza y se mueve parcialmente, permitiendo que la acción de los abrasivos corte el material
+            y le dé la forma deseada.
+        </p>
+
+        <p>
+            Se emplean diversos materiales abrasivos, por ejemplo el nitrato de boro, carburo de boro, óxido de
+            aluminio, carburo de silicio y diamante.
+            El maquinado ultrasónico surgió como una solución para trabajar materiales resistentes y delicados, como
+            cerámicas, vidrios y carburos. También se aplica en algunos materiales como acero inoxidable y titanio.
+        </p>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen2.png" alt="Tolerancias de corte por chorro de agua."
+                style="max-width: 100%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    Noah Harrison. (2025). [Ilustración]. Tolerancias de corte por chorro de agua. Recuperado de
+                    https://www.rapiddirect.com/es/blog/waterjet-cutting-tolerances/
+                </small>
+            </figcaption>
+        </figure>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Procesos con chorro de agua y chorro abrasivo
+        </h2 style>
+
+        <p>
+            El proceso de corte por chorro de agua emplea una corriente de agua concentrada, la cual es sometida a alta
+            presión y gran velocidad para realizar incisiones, este chorro se origina en una tobera de pequeño tamaño,
+            cuyo
+            diámetro oscila entre 0.1 y 0.4 milímetros. Para conseguir la fuerza de corte necesaria, el líquido se
+            comprime hasta 400 [MPa], alcanzando velocidades de hasta 900 [m/s].
+        </p>
+
+        <p>
+            Entre los factores fundamentales de este método se encuentran la distancia entre la tobera y la pieza a
+            trabajar, el tamaño del orificio de la tobera, la presión del líquido y la rapidez de desplazamiento del
+            cabezal de corte.
+        </p>
+
+        <p>El espacio entre la tobera y la pieza, que habitualmente es de 3.2 milímetros, influye directamente en la
+            calidad final del corte, el diámetro de la tobera resulta esencial para la exactitud: orificios de menor
+            tamaño permiten cortes más delicados en materiales de poco espesor, por el contrario, materiales de mayor
+            espesor demandan chorros de más intensidad y presiones superiores, la velocidad de avance del corte, que
+            puede variar considerablemente (desde 5 [mm/s] hasta más de 500 [mm/s]), está determinada por el tipo y el
+            grosor del material que se desea cortar.</p>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen4.jpg" alt="Nombre" style="max-width: 100%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    Techmaster. (2025). [Ilustración]. Máquina de corte por chorro de agua Waterjet. Recuperado de
+                    https://www.metalmecanica.com/noticias/es/herramientas-de-corte-por-chorro-de-agua-funciones-usos-y-costos
+                </small>
+            </figcaption>
+        </figure>
+
+        <h2 style="text-align:left; color: #B03030;font-size: 25px;">
+            Procesos de maquinado electroquímico
+        </h2 style>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Maquinado electroquímico
+        </h2 style>
+
+        <p>
+            El maquinado electroquímico es un método que extrae material metálico de un componente conductor a través de
+            la disolución anódica, en esta operación, la configuración deseada se consigue utilizando una herramienta
+            provista de electrodos, la cual se sitúa muy cerca del componente, pero sin tocarlo. Una solución
+            electrolítica que fluye a alta velocidad mantiene la separación entre la herramienta y el componente.
+        </p>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen5.jpg" alt="Nombre" style="max-width: 100%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    Benseler. (2025). [Ilustración]. Mecanizado electroquímico preciso de metales. Recuperado de
+                    https://www.benseler.de/es/verfahren/entgratung/pecm.php
+                </small>
+            </figcaption>
+        </figure>
+
+        <p>
+            La pieza de trabajar actúa como ánodo, y la herramienta, como cátodo, normalmente, la herramienta de
+            electrodos (fabricada con materiales como cobre, latón o acero inoxidable) tiene una forma casi inversa a la
+            forma final que se busca obtener en la pieza. La herramienta se mueve hacia la pieza a la misma velocidad a
+            la que se remueve el metal, manteniendo una distancia constante. La velocidad a la que se remueve el metal
+            está directamente relacionada con la ley de Faraday.
+        </p>
+
+        \[V = C(I)(t)\]
+
+        <div class="ecuacion-section">
+            <p>Donde</p>
+            <ul>
+                <p>\( V = \) volumen del material removido en \([mm^3]\)</p>
+                <p>\( C = \) constante de velocidad de remoción específica \([\frac{mm^3}{A \cdot s}]\)</p>
+                <p>\( I = \) corriente en \([A]\)</p>
+                <p>\( t = \) tiempo en \([s]\)</p>
+            </ul>
+        </div>
+
+        <p>Bajo condiciones de operación la resistencia está dada por</p>
+        \[R = \frac{g r}{A}\]
+
+        <div class="ecuacion-section">
+            <p>Donde</p>
+            <ul>
+                <p>\( g = \) separación entre electrodos en \([mm]\)</p>
+                <p>\( r = \) resistividad del electrolito en \( \left[ \Omega * mm \right] \) </p>
+                <p>\( A = \) área de superficie de trabajo en \([mm^2]\)</p>
+            </ul>
+        </div>
+
+        <div class="formula-section">
+            Utilizando la ley de Ohm y sustituyendo en la ecuación de Faraday podemos obtener:
+            <p>\[ f_r = \frac{C I}{A} \]</p>
+        </div>
+
+        <div class="ecuacion-section">
+            <p>Donde</p>
+            <ul>
+                \( fr = \) velocidad de arrastre en \([\frac{mm}{s}]\)
+            </ul>
+        </div>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Remoción de virutas y esmerilado con material electroquímico
+        </h2 style>
+
+        <p>
+            El esmerilado electroquímico es una técnica de maquinado electroquímico que se usa para remover material o
+            alisar bordes puntiagudos en piezas metálicas, donde se usa una rueda abrasiva giratoria con un material
+            aglutinante conductor para potenciar la disolución anódica en la superficie del metal. El óxido de aluminio
+            y el diamante son ejemplos de abrasivos que se usan frecuentemente en el esmerilado electroquímico.
+        </p>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen6.webp" alt="Nombre" style="max-width: 50%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    Departamento de Ingeniería LEADRP. (2024). [Ilustración]. Mecanizado electroquímico. Recuperado de
+                    https://leadrp.net/es/blog/what-is-electrochemical-machining-and-its-process-and-benefits/
+                </small>
+            </figcaption>
+        </figure>
+
+        <p>La remoción de metal en el esmerilado electroquímico se debe principalmente a la acción electroquímica
+            aproximadamente 95% o más, mientras que la acción de la rueda abrasiva solo representa el 5% o menos,
+            principalmente al remover las películas de sal formadas en la superficie durante las reacciones
+            electroquímicas. Algunas aplicaciones típicas incluyen el afilado de herramientas de carburo cementado, el
+            pulido de agujas quirúrgicas y el corte de tubos delgados o piezas delicadas.
+        </p>
+
+        <h2 style="text-align:left; color: #B03030;font-size: 25px;">
+            Procesos de energía térmica
+        </h2 style>
+
+        <p>Se distinguen por temperaturas extremadamente elevadas, con calor capaz de eliminar material a través de la
+            fusión o la vaporización. Debido a estas altas temperaturas, estos procedimientos causan deterioros físicos
+            y metalúrgicos en la superficie recién trabajada.
+        </p>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen7.png" alt="Nombre" style="max-width: 50%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    Noah Harrison. (2024). [Ilustración]. ¿Qué es el mecanizado por electroerosión por hilo? Recuperado
+                    de https://www.rapiddirect.com/es/blog/what-is-wire-edm/
+                </small>
+            </figcaption>
+        </figure>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Procesos con descarga eléctrica
+        </h2 style>
+
+        <p>
+            La remoción de material se logra a través de una secuencia de descargas eléctricas intermitentes (arcos
+            eléctricos), estas descargas generan calor concentrado, elevando la temperatura lo suficiente como para
+            derretir o evaporar el metal, este tipo de procesos se limita a materiales de trabajo que sean conductores
+            de electricidad, los electrodos pueden estar hechos de diversos materiales como grafito, cobre, latón,
+            tungsteno aleado con cobre o plata, entre otros, el grafito suele ser la opción preferida por sus
+            propiedades de fusión.
+        </p>
+
+        <p>
+            Dos factores clave en este proceso son la intensidad de la corriente descargada y la rapidez con que se
+            producen las descargas. Un aumento en cualquiera de estos factores resulta en una mayor rapidez de remoción
+            de material, para obtener un mejor acabado superficial, es recomendable utilizar frecuencias altas y
+            corrientes de descarga bajas.
+            La temperatura de fusión del material a trabajar es una característica relevante, y la rapidez con que se
+            elimina el metal está relacionada con esta temperatura, de acuerdo con una fórmula aproximada.
+        </p>
+
+        <div class="formula-section">
+            \[ R_{MR} = \frac{k I}{T_m^{1.23}} \]
+        </div>
+
+        <div class="ecuacion-section">
+            <p>Donde</p>
+            <ul>
+                <p>\( R_{MR} = \) velocidad de remoción del material en \([\frac{mm^3}{s}]\)</p>
+                <p>\( k = \) constante de proporcionalidad cuyo valor es 664 en unidades del SI</p>
+                <p>\( I = \) corriente eléctrica que circula en \([A]\)</p>
+                <p>\( T_m = \) temperatura de fusión del metal en \([°C]\)</p>
+            </ul>
+        </div>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Maquinado con haz de electrones
+        </h2 style>
+
+        <p>El mecanizado por haz de electrones utiliza un flujo concentrado de electrones a gran velocidad para eliminar
+            material de una pieza de trabajo derritiéndolo y evaporándolo. Un dispositivo emisor genera un haz constante
+            de electrones que se aceleran a una velocidad considerable (alrededor del 75% de la velocidad de la luz) y
+            se dirigen hacia la superficie de la pieza mediante un sistema de lentes magnéticas. Este sistema puede
+            reducir el tamaño del haz a un área muy pequeña, de tan solo 0.025 mm de diámetro. Al impactar la
+            superficie, la energía de los electrones se transforma en calor intenso, que derrite o evapora el material
+            en un punto específico.</p>
+        <p>Este proceso se emplea para cortes de alta exactitud en prácticamente cualquier material. Se utiliza para
+            crear agujeros muy pequeños o agujeros profundos en relación con su diámetro. Permite realizar cortes con
+            gran precisión, sin ejercer fuerzas sobre la pieza ni desgastar herramientas. Una limitación importante es
+            que suele ser más adecuado para cortar materiales delgados.</p>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Maquinado con haz láser
+        </h2 style>
+
+        <p>El mecanizado por rayo láser emplea la energía de un láser para eliminar material a través de la vaporización
+            o ablación, este proceso se aplica en diversas operaciones como la perforación, corte, ranurado, grabado y
+            marcado, se utilizan láseres de gas de dióxido de carbono y láseres de estado sólido (de varios tipos). Los
+            materiales que se pueden trabajar incluyen metales duros y resistentes, metales blandos, cerámicas, vidrios,
+            resinas epóxicas, plásticos, gomas, textiles y madera. Generalmente, no es un método para la producción en
+            grandes cantidades, sino más bien para series pequeñas. Permite lograr perforaciones con diámetros muy
+            pequeños, incluso de hasta 0.025 mm.</p>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen8.jpg" alt="Nombre" style="max-width: 50%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    AMG metal mecánica. (2008). [Ilustración]. Mecanizado por láser. Recuperado de
+                    https://www.amgmetalmecanica.com/mecanizado-por-laser/
+                </small>
+            </figcaption>
+        </figure>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Procesos de corte con arco eléctrico
+        </h2 style>
+
+        <p>El intenso calor que proviene de un arco eléctrico puede usarse para fundir casi cualquier metal, los
+            procesos de corte con arco eléctrico más comunes son: </p>
+        <ul>
+            <p>El corte con arco de plasma: El corte por plasma emplea un flujo de plasma (gas recalentado y cargado
+                eléctricamente) que funciona a elevadas temperaturas, entre 10 000 y 14 000 °C, para generar el plasma
+                se utilizan gases como nitrógeno, argón, hidrógeno o combinaciones de estos, el proceso implica un flujo
+                de plasma veloz (200 mm/s) que derrite y expulsa el metal fundido a través de una abertura que pasa por
+                una tobera refrigerada por agua, la cual regula y guía el flujo, el chorro de plasma resultante es un
+                flujo de alta velocidad y bien enfocado, con temperaturas muy altas en su núcleo, y con el calor
+                suficiente para cortar metal.</p>
+            <p>El corte por plasma es aplicable a una amplia gama de metales conductores, siendo los más comunes el
+                acero al carbono, el acero inoxidable y el aluminio.</p>
+            <p>El corte con arco de carbono y aire: En este método, un arco eléctrico se crea entre un electrodo de
+                carbón y un metal, se emplea un flujo de aire veloz para remover el metal derretido, este procedimiento
+                se utiliza para hacer una ranura, ya sea para cortar una pieza o para crear una cavidad</p>
+            <p>Se emplea en muchos metales, como hierro fundido, acero al carbono, aleaciones de baja graduación y acero
+                inoxidable, además de diversas aleaciones no basadas en hierro.</p>
+        </ul>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen9.jpg" alt="Nombre" style="max-width: 50%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    AMG metal mecánica. (2008). [Ilustración]. Plasma laser cnc. Recuperado de
+                    https://www.amgmetalmecanica.com/mecanizado-por-laser/
+                </small>
+            </figcaption>
+        </figure>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Procesos de corte con oxígeno y gas combustible
+        </h2 style>
+
+        <p>Conocido comúnmente como corte por oxicombustión, este método emplea el calor generado por la quema de
+            ciertos gases, junto con la reacción que libera calor entre el metal y el oxígeno, para seccionar láminas de
+            metales que contienen hierro, este proceso se basa en la rápida oxidación del hierro.</p>
+        <p>Como combustibles se utilizan acetileno, metilacetileno-propadieno, propileno y propano, la combustión
+            puede realizarse de forma manual o automatizada, para la producción en serie, el corte automatizado
+            proporciona mayor velocidad y exactitud.</p>
+
+        <div style="display: flex; justify-content: center;">
+            <table border="1" cellspacing="0" cellpadding="8">
+                <tr>
+                    <th rowspan="2">Combustible</th>
+                    <th colspan="2">Temperatura</th>
+                    <th colspan="2">Calor de combustión</th>
+                </tr>
+                <tr>
+                    <th>°C</th>
+                    <th>°F</th>
+                    <th>\( MJ/m^3 \)</th>
+                    <th>\( Btu/ft^3 \)</th>
+                </tr>
+                <tr>
+                    <td>Acetileno (\( C_2H_2 \))</td>
+                    <td>3087</td>
+                    <td>5589</td>
+                    <td>54.8</td>
+                    <td>1470</td>
+                </tr>
+                <tr>
+                    <td>MAPP (\( C_3H_4 \))</td>
+                    <td>2927</td>
+                    <td>5301</td>
+                    <td>91.7</td>
+                    <td>2460</td>
+                </tr>
+                <tr>
+                    <td>Hidrogeno (\( H_2 \))</td>
+                    <td>2660</td>
+                    <td>4820</td>
+                    <td>12.1</td>
+                    <td>325</td>
+                </tr>
+                <tr>
+                    <td>Propileno (\( C_3H_6 \))</td>
+                    <td>2900</td>
+                    <td>5250</td>
+                    <td>89.4</td>
+                    <td>2400</td>
+                </tr>
+                <tr>
+                    <td>Propano (\( C_3H_8 \))</td>
+                    <td>2526</td>
+                    <td>4579</td>
+                    <td>93.1</td>
+                    <td>2498</td>
+                </tr>
+                <tr>
+                    <td>Gas natural</td>
+                    <td>2538</td>
+                    <td>4600</td>
+                    <td>37.3</td>
+                    <td>1000</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2 style="text-align:left; color: #B03030;font-size: 25px;">
+            Maquinado químico
+        </h2 style>
+
+        <p>
+            Es un método de supresión de componentes que se basa en la interacción con compuestos químicos potentes, su
+            uso en la industria inició poco después de la Segunda Guerra Mundial, principalmente
+            en el sector aeronáutico.
+        </p>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Mecánica y química del maquinado químico
+        </h2 style>
+
+        <p>El proceso de maquinado químico consta de varios pasos.</p>
+        <ul>
+            <p>a) Limpieza: El primer paso consiste en un proceso de limpieza para garantizar que el material se elimine
+                de manera consistente de las áreas a tratar.</p>
+            <p>b) Enmascarado: Se aplica una capa protectora de entre 0.025 y 0.125 unidades de grosor a áreas
+                específicas de la pieza, esta cobertura, fabricada con un material resistente a la corrosión química, se
+                utiliza exclusivamente en las partes de la superficie que no deben ser afectadas por el proceso químico.
+                Los materiales de protección comunes son el neopreno, el cloruro de polivinilo, el polietileno y otros
+                polímeros similares.</p>
+            <p>c) Ataque químico: En esta etapa, se elimina material de la pieza sumergiéndola en una sustancia química
+                corrosiva, esta sustancia corroe las áreas de la superficie que no están cubiertas por una protección,
+                una vez que se ha eliminado la cantidad de material requerida, la pieza se extrae de la sustancia
+                corrosiva y se lava para detener la reacción. La selección de la sustancia corrosiva adecuada depende
+                del material de la pieza, la profundidad deseada de remoción, la rapidez con la que se quiere eliminar
+                el material y las especificaciones del acabado superficial.</p>
+            <p>d) Desenmascarado: el protector se retira de la pieza.</p>
+        </ul>
+
+        <h2 style="text-align:center; color: #B03030;font-size: 20px;">
+            Procesos de maquinado químico
+        </h2 style>
+
+        <p>
+            Fresado: Este método es adecuado para componentes de gran tamaño que requieren la eliminación de una
+            cantidad
+            significativa de material metálico, se utiliza una técnica de corte y extracción de la protección, siguiendo
+            una secuencia específica, normalmente se emplea una máscara o plantilla que compensa la corrosión lateral
+            anticipada que ocurrirá durante el proceso químico.
+        </p>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen10.jpg" alt="Nombre" style="max-width: 100%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    MetalMecánica. (2023). [Ilustración]. El mecanizado electroquímico. Recuperado de
+                    https://www.metalmecanica.com/es/noticias/el-mecanizado-electroquimico-ecm-gana-terreno-en-la-industria
+                </small>
+            </figcaption>
+        </figure>
+
+        <p>
+            Preformado químico: El maquinado químico, también conocido como grabado químico, se utiliza para fabricar
+            piezas finas de metal, de hasta 0.025 mm de grosor, o para crear diseños complejos, este proceso es ideal
+            cuando las técnicas tradicionales de perforación y troquelado son inadecuadas, ya que la fuerza mecánica
+            podría deformar el material o el costo de las herramientas sería prohibitivo, el grabado químico genera
+            piezas libres de imperfecciones y ofrece ventajas sobre otros métodos de corte convencionales.
+        </p>
+
+        <p>
+            Maquinado fotoquímico: El método de fotorresistencia, empleado para generar máscaras, se utiliza en el
+            tratamiento de metales cuando se necesita alta precisión o diseños intrincados en superficies planas,
+            asimismo, los procesos fotoquímicos son comunes en la industria electrónica para fabricar diseños de
+            circuitos complejos en placas de semiconductores.
+        </p>
+
+        <h2 style="text-align:left; color: #B03030;font-size: 25px;">
+            Consideraciones practicas
+        </h2 style>
+
+        <p>
+            Las aplicaciones comunes de los procesos no convencionales de corte abarcan formas de piezas con
+            particularidades específicas y materiales difíciles de trabajar con los métodos tradicionales, en términos
+            generales, estos procesos se distinguen por tasas lentas de eliminación de material y elevadas energías
+            requeridas, en comparación con las operaciones de maquinado convencionales, la precisión dimensional y la
+            calidad del acabado superficial varían ampliamente en los procesos no tradicionales, algunos ofrecen alta
+            exactitud y buenos acabados, mientras que otros resultan en precisiones y acabados deficientes.
+        </p>
+
+        <p>
+            Otro factor que debemos considerar es el deterioro de la superficie, algunos procesos causan un daño
+            metalúrgico mínimo al material justo debajo de la superficie de trabajo, mientras que otros, especialmente
+            los procesos térmicos, provocan un daño superficial significativo.
+        </p>
+
+        <figure style="text-align: center; margin: 20px auto;">
+            <img src="Imagen11.png" alt="Nombre" style="max-width: 100%; height: auto;">
+            <figcaption style="font-style: italic; margin-top: 10px; color: #555;">
+                <small>
+                    TOPS. (2024), Tipos de operación de mecanizado, convencional y no convencional. Recuperado de
+                    https://topsbest-precision.com/es/blog/types-of-machining-operation/
+                </small>
+            </figcaption>
+        </figure>
+
+    </section>
+
+    <!-- -------------------- ACTIVIDADES -------------------- -->
+    <section id="actividades">
+        <div class="container">
+
+            <!-- Ejercicios -->
+            <div class="box">
+                <h2 style="color: #B03030;">Actividad 1</h2 style>
+                <button class="btn" onclick="abrirModal('modalEjercicio1')">Iniciar</button>
+            </div>
+
+            <div class="box">
+                <h2 style="color: #B03030;">Actividad 2</h2 style>
+                <button class="btn" onclick="abrirModal('modalEjercicio2')">Iniciar</button>
+            </div>
+
+            <!-- Cuestionario -->
+            <div class="box">
+                <h2 style="color: #B03030;">Cuestionario</h2 style>
+                <button class="btn" onclick="abrirModal('modalCuestionario')">Iniciar</button>
+            </div>
+
+        </div>
+
+        <!-- ===================== MODAL EJERCICIO PROPUESTO 1 ===================== -->
+        <div id="modalEjercicio1" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="cerrarModal('modalEjercicio1')">&times;</span>
+
+                <h2 style="color: #B03030;">Actividad 1</h2 style>
+
+                <p>
+                    Se usará una operación de Maquinado electroquímico para cortar un orificio en una placa de aluminio
+                    con un grosor de 12 mm. El orificio tiene una sección transversal rectangular de 10 mm por 30 mm. La
+                    operación se hace con una corriente de 1200 A. Se espera una eficiencia de 95%. Determine la
+                    velocidad de avance.
+                </p>
+
+                <hr>
+
+                <h3>Selecciona la opción correcta</h3>
+
+                <li>
+                    <br><input type="radio" name="e1" value="1"> \[ f_r = 0.58 [\frac{mm}{s}] \]
+                    <br><input type="radio" name="e1" value="2"> \[ f_r = 0.13 [\frac{mm}{s}] \]
+                    <br><input type="radio" name="e1" value="3"> \[ f_r = 1.36 [\frac{mm}{s}] \]
+                    <br><input type="radio" name="e1" value="4"> \[ f_r = 0.25 [\frac{mm}{s}] \]
+                </li>
+
+                <button class="btn" onclick="calificarEjercicio1()">Calificar ejercicio</button>
+            </div>
+        </div>
+
+        <!-- ===================== MODAL RESULTADO EJERCICIO 1 ===================== -->
+        <div id="modalResultadoEj1" class="modal">
+            <div class="modal-content" style="max-width:500px;">
+                <span class="close" onclick="cerrarModal('modalResultadoEj1')">&times;</span>
+
+                <h2>Resultado del ejercicio</h2>
+                <h3 id="textoResultadoEj1"></h3>
+
+                <button class="btn" onclick="cerrarModal('modalResultadoEj1')">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- ===================== MODAL EJERCICIO PROPUESTO 2 ===================== -->
+        <div id="modalEjercicio2" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="cerrarModal('modalEjercicio2')">&times;</span>
+
+                <h2 style="color: #B03030;">Actividad 2</h2 style>
+
+                <p>
+                    Se debe maquinar cierta aleación cuyo punto de fusión T = 1100[°C] en una operación de maquinado por
+                    descarga eléctrica. Si se descarga una corriente I = 25[A]. ¿Cuál es la velocidad esperada de
+                    remoción de metal?
+                </p>
+
+                <hr>
+
+                <h3>Selecciona la opción correcta</h3>
+
+                <li>
+                    <br><input type="radio" name="e1" value="1"> \[ R_MR = 2.13 [\frac{mm^3}{s}] \]
+                    <br><input type="radio" name="e1" value="2"> \[ R_MR = 2.89 [\frac{mm^3}{s}] \]
+                    <br><input type="radio" name="e1" value="3"> \[ R_MR = 4.56 [\frac{mm^3}{s}] \]
+                    <br><input type="radio" name="e1" value="4"> \[ R_MR = 3.01 [\frac{mm^3}{s}] \]
+                </li>
+
+                <button class="btn" onclick="calificarEjercicio2()">Calificar ejercicio</button>
+            </div>
+        </div>
+
+        <!-- ===================== MODAL RESULTADO EJERCICIO 2 ===================== -->
+        <div id="modalResultadoEj2" class="modal">
+            <div class="modal-content" style="max-width:500px;">
+                <span class="close" onclick="cerrarModal('modalResultadoEj2')">&times;</span>
+
+                <h2>Resultado del ejercicio</h2>
+                <h3 id="textoResultadoEj2"></h3>
+
+                <button class="btn" onclick="cerrarModal('modalResultadoEj2')">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- ===================== MODAL CUESTIONARIO ===================== -->
+        <div id="modalCuestionario" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="cerrarModal('modalCuestionario')">&times;</span>
+                <h2 style="color: #B03030; text-align: center;">Cuestionario</h2 style>
+                <form id="quizForm">
+                    <ol>
+                        <li>
+                            ¿Cuál es la presión a la que sale el agua en el proceso de maquinado por chorro de agua?
+                            <br><input type="radio" name="p1" value="a"> 900 MPA
+                            <br><input type="radio" name="p1" value="b"> 400 MPA
+                            <br><input type="radio" name="p1" value="c"> 700 MPA
+                        </li>
+
+                        <li>
+                            Escribe la ecuación de velocidad de arrastre en términos de la ley de Faraday.
+                            <br><input type="radio" name="p2" value="a"> \[ f_r = \frac{C I}{A} \]
+                            <br><input type="radio" name="p2" value="b"> \[ f_r = \frac{I A}{C} \]
+                            <br><input type="radio" name="p2" value="c"> \[ f_r = \frac{C A}{I} \]
+                        </li>
+
+                        <li>
+                            ¿Cuáles son los parámetros que al incrementar se incrementa la velocidad de remoción de
+                            metal de los procesos con descarga eléctrica?
+                            <br><input type="radio" name="p3" value="a"> La corriente y el área
+                            <br><input type="radio" name="p3" value="b"> El área y la velocidad
+                            <br><input type="radio" name="p3" value="c"> La corriente y la rapidez
+                        </li>
+
+                        <li>
+                            ¿Las Operaciones no convencionales de corte surgen por la necesidad de maquilar nuevos metales y aleaciones?
+                            <br><input type="radio" name="p4" value="v"> Verdadero
+                            <br><input type="radio" name="p4" value="f"> Falso
+                        </li>
+
+                        <li>
+                            ¿Qué proceso de maquinado con energía térmica usa el calor de combustión de ciertos gases
+                            combinado con la reacción exotérmica del metal con el oxígeno?
+                            <br><input type="radio" name="p5" value="a"> Procesos con descarga eléctrica
+                            <br><input type="radio" name="p5" value="b"> Procesos de corte con oxígeno y gas combustible
+                            <br><input type="radio" name="p5" value="c"> Maquinado con haz láser
+                        </li>
+                    </ol>
+
+                    <button type="button" class="btn" onclick="calificar()">Calificar</button>
+                </form>
+
+                <h3 id="resultado"></h3>
+
+            </div>
+        </div>
+
+        <!-- ===================== MODAL RESULTADO CUESTIONARIO ===================== -->
+        <div id="modalResultado" class="modal">
+            <div class="modal-content" style="max-width:500px;">
+                <span class="close" onclick="cerrarModal('modalResultado')">&times;</span>
+
+                <h2>Resultado del cuestionario</h2>
+                <h3 id="textoResultado"></h3>
+
+                <button class="btn" onclick="reintentar()">Reintentar</button>
+                <button class="btn" onclick="cerrarModal('modalResultado')">Cerrar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- -------------------- FUENTES -------------------- -->
+    <section id="fuentes">
+        <h2 style="color: #B03030;">Fuentes de consulta</h2>
+
+        <p>1. Mikell P. Groover. (2007). Procesos de remoción de material. Fundamentos de manufactura moderna. Tercera
+            Edición. Vol. 1. Editorial Mc Graw-Hill. Pp. 618 - 641.</p>
+        <p>2. Jonathan Amos. (2020). [Ilustración]. La cápsula Crew Dragon se acopló a Estación Espacial Internacional.
+            Recuperado de https://www.bbc.com/mundo/noticias-52815468 </p>
+        <p>3. Noah Harrison. (2025). [Ilustración]. Tolerancias de corte por chorro de agua. Recuperado de
+            https://www.rapiddirect.com/es/blog/waterjet-cutting-tolerances/</p>
+        <p>4. Benseler. (2025). [Ilustración]. Mecanizado electroquímico preciso de metales. Recuperado de
+            https://www.benseler.de/es/verfahren/entgratung/pecm.php </p>
+        <p>5. Altrasonic. (2019). [Ilustración]. Principios de mecanizado ultrasónico. Recuperado de
+            https://es.altrasonic.com/principles-of-ultrasonic-machining_n192</p>
+        <p>6. Techmaster. (2025). [Ilustración]. Máquina de corte por chorro de agua Waterjet. Recuperado de
+            https://www.metalmecanica.com/noticias/es/herramientas-de-corte-por-chorro-de-agua-funciones-usos-y-costos
+        </p>
+        <p>7. Gustavo. (2009). [Ilustración]. Esmerilado electrolítico. Recuperado de
+            https://electromaquinado.blogspot.com/2009/07/esmerilado-electrolico.html</p>
+        <p>8. Noah Harrison. (2024). [Ilustración]. ¿Qué es el mecanizado por electroerosión por hilo? Recuperado de
+            https://www.rapiddirect.com/es/blog/what-is-wire-edm/</p>
+        <p>9. AMG metal mecánica. (2008). [Ilustración]. Mecanizado por láser. Recuperado de
+            https://www.amgmetalmecanica.com/mecanizado-por-laser/</p>
+        <p>10. AMG metal mecánica. (2008). [Ilustración]. Plasma laser cnc. Recuperado de
+            https://www.amgmetalmecanica.com/mecanizado-por-laser/</p>
+        <p>11. MetalMecánica. (2023). [Ilustración]. El mecanizado electroquímico. Recuperado de
+            https://www.metalmecanica.com/es/noticias/el-mecanizado-electroquimico-ecm-gana-terreno-en-la-industria</p>
+        <p>12. TOPS. (2024), Tipos de operación de mecanizado, convencional y no convencional. Recuperado de
+            https://topsbest-precision.com/es/blog/types-of-machining-operation/ </p>
+
+    </section>
+
+    <!-- -------------------- SCRIPT PRO (MENÚ INTERACTIVO) -------------------- -->
+    <script>
+        const secciones = document.querySelectorAll("section[id]");
+        const links = document.querySelectorAll(".menu a");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute("id");
+                if (entry.isIntersecting) {
+                    links.forEach(link => link.classList.remove("activo"));
+                    const actual = document.querySelector(`.menu a[href="#${id}"]`);
+                    if (actual) actual.classList.add("activo");
+                }
+            });
+        }, {
+            threshold: 0.45
+        });
+        secciones.forEach(sec => observer.observe(sec));
+    </script>
+
+    <!-- -------------------- SCRIPT tabla de los productos -------------------- -->
+    <script>
+        function openTab(tabName) {
+            document.querySelectorAll(".tab-button").forEach(btn => btn.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(tab => tab.classList.remove("active"));
+            event.target.classList.add("active");
+            document.getElementById(tabName).classList.add("active");
+        }
+    </script>
+
+    <!-- -------------------- SCRIPT Actividad 1 -------------------- -->
+    <script>
+        function calificarEjercicio1() {
+
+            let correctas = {
+                e1: "2",
+            };
+
+            let aciertos = 0;
+
+            // Revisar pregunta por pregunta
+            for (let p in correctas) {
+                let opciones = document.getElementsByName(p);
+                let seleccion = null;
+
+                for (let i = 0; i < opciones.length; i++) {
+                    if (opciones[i].checked) {
+                        seleccion = opciones[i].value;
+                        break;
+                    }
+                }
+
+                if (seleccion === correctas[p]) {
+                    aciertos++;
+                }
+            }
+
+            // Mostrar resultado en el modal emergente
+            document.getElementById("textoResultadoEj1").textContent =
+                "Tu calificación es: " + aciertos + " / 1";
+
+            abrirModal("modalResultadoEj1");
+        }
+
+        function reintentar() {
+            // Deseleccionar todas las opciones
+            let radios = document.querySelectorAll("input[type=radio]");
+            radios.forEach(r => r.checked = false);
+
+            cerrarModal("modalResultado");
+        }
+    </script>
+
+    <!-- -------------------- SCRIPT Actividad 2 -------------------- -->
+    <script>
+        function calificarEjercicio2() {
+
+            let correctas = {
+                e1: "4",
+            };
+
+            let aciertos = 0;
+
+            // Revisar pregunta por pregunta
+            for (let p in correctas) {
+                let opciones = document.getElementsByName(p);
+                let seleccion = null;
+
+                for (let i = 0; i < opciones.length; i++) {
+                    if (opciones[i].checked) {
+                        seleccion = opciones[i].value;
+                        break;
+                    }
+                }
+
+                if (seleccion === correctas[p]) {
+                    aciertos++;
+                }
+            }
+
+            // Mostrar resultado en el modal emergente
+            document.getElementById("textoResultadoEj2").textContent =
+                "Tu calificación es: " + aciertos + " / 1";
+
+            abrirModal("modalResultadoEj2");
+        }
+
+        function reintentar() {
+            // Deseleccionar todas las opciones
+            let radios = document.querySelectorAll("input[type=radio]");
+            radios.forEach(r => r.checked = false);
+
+            cerrarModal("modalResultado");
+        }
+    </script>
+
+    <!-- -------------------- SCRIPT cuestionario -------------------- -->
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).style.display = "block";
+        }
+
+        function cerrarModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        function calificar() {
+
+            let correctas = {
+                p1: "b",
+                p2: "a",
+                p3: "c",
+                p4: "v",
+                p5: "b",
+            };
+
+            let aciertos = 0;
+
+            // Revisar pregunta por pregunta
+            for (let p in correctas) {
+                let opciones = document.getElementsByName(p);
+                let seleccion = null;
+
+                for (let i = 0; i < opciones.length; i++) {
+                    if (opciones[i].checked) {
+                        seleccion = opciones[i].value;
+                        break;
+                    }
+                }
+
+                if (seleccion === correctas[p]) {
+                    aciertos++;
+                }
+            }
+
+            // Mostrar resultado en el modal emergente
+            document.getElementById("textoResultado").textContent =
+                "Tu calificación es: " + aciertos + " / 5";
+
+            abrirModal("modalResultado");
+        }
+
+        function reintentar() {
+            // Deseleccionar todas las opciones
+            let radios = document.querySelectorAll("input[type=radio]");
+            radios.forEach(r => r.checked = false);
+
+            cerrarModal("modalResultado");
+        }
+    </script>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                packages: { '[+]': ['html'] },
+            },
+            loader: {
+                load: ['[tex]/html']
+            }
+        };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <script>
+        function togglePanel() {
+            const panelContent = document.getElementById('panelContent');
+            const toggleBtn = document.querySelector('.toggle-btn');
+
+            panelContent.classList.toggle('expanded');
+            toggleBtn.classList.toggle('rotated');
+        }
+    </script>
+
+</body>
+
+</html>

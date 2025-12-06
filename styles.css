@@ -1,0 +1,478 @@
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --gris-texto: #000000;
+            --gris-fondo: #ededed;
+            --rojo-linea: #B03030;
+            --azul-sub: #0A8FD8;
+            --naranja: #e14b05;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: rgb(255, 255, 255);
+        }
+
+        /* -------------------- MENÚ DERECHA -------------------- */
+        nav.menu {
+            display: flex;
+            justify-content: flex-end;
+            gap: 40px;
+            padding: 20px 40px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav.menu a {
+            text-decoration: none;
+            color: var(--gris-texto);
+            padding: 10px 15px;
+            font-size: 18px;
+            font-weight: 400;
+            position: relative;
+            transition: 0.2s ease;
+        }
+
+        nav.menu a:hover {
+            background: #f4f4f4;
+        }
+
+        nav.menu a.activo::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 100%;
+            height: 3px;
+            background: var(--rojo-linea);
+        }
+
+        /* -------------------- BANNER -------------------- */
+        .hero-banner {
+            width: 100%;
+            height: 280px;
+            background-image: url(Imagen10.jpg);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-text {
+            color: white;
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            margin: 0;
+            font-size: 45px;
+            font-weight: 700;
+        }
+
+        .hero-text h2 {
+            margin: 5px 0;
+            color: var(--rojo-linea);
+            font-size: 24px;
+        }
+
+        .hero-text h3 {
+            margin-top: 5px;
+            color: var(--naranja);
+            font-size: 20px;
+        }
+
+        /* -------------------- SECCIONES -------------------- */
+        section {
+            padding: 40px 60px;
+        }
+
+        section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--gris-texto);
+        }
+
+        p {
+            text-align: justify;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* -------------------- ESTILO "INTRODUCCIÓN" -------------------- */
+        #introduccion h2 {
+            color: var(--rojo-linea);
+        }
+
+        #introduccion p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Centrar y reducir ancho del texto en Introducción */
+        #introduccion {
+            max-width: 1100px;
+            /* controla qué tan ancho será el texto */
+            margin: 0 auto;
+            /* centra horizontalmente */
+            text-align: justify;
+            /* mantiene formato elegante */
+        }
+
+        /* -------------------- COLOR ESPECIAL PARA "CONTENIDO" -------------------- */
+        #contenido h2 {
+            color: var(--rojo-linea);
+        }
+
+        #contenido p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Centrar y reducir ancho del texto */
+        #contenido {
+            max-width: 1100px;
+            /* controla qué tan ancho será el texto */
+            margin: 0 auto;
+            /* centra horizontalmente */
+            text-align: justify;
+            /* mantiene formato elegante */
+        }
+
+        /* -------------------- Fuentes de consulta -------------------- */
+        #fuentes {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        #fuentes p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Centrar y reducir ancho del texto */
+        #fuentes {
+            max-width: 1100px;
+            /* controla qué tan ancho será el texto */
+            margin: 0 auto;
+            /* centra horizontalmente */
+            text-align: justify;
+            /* mantiene formato elegante */
+        }
+
+        /* -------------------- MARGENES -------------------- */
+        #introduccion,
+        #contenido,
+        #actividades,
+        #fuentes {
+            padding-left: 60px;
+            padding-right: 60px;
+        }
+
+        /*-------------------TABLA PRODUCTOS----------------*/
+        .tab-container {
+            width: 70%;
+            margin: 0 auto;
+            margin-top: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .tab-button {
+            padding: 8px 16px;
+            cursor: pointer;
+            background: #eee;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            border-radius: 5px;
+        }
+
+        .tab-button.active {
+            background: white;
+            font-weight: bold;
+            border-bottom: 2px solid #B03030;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .col {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .col img {
+            width: 110px;
+            margin-top: 8px;
+        }
+
+        /*------------------EVALUACION-----------------------*/
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            margin-top: 15px;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            width: 90%;
+            max-width: 900px;
+            margin: 60px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+
+            /* SCROLL PARA QUE EL CUESTIONARIO SE PUEDA DESLIZAR */
+            max-height: 80vh;
+            /* altura máxima del modal */
+            overflow-y: auto;
+            /* activa la barra de desplazamiento vertical */
+        }
+
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        ol li {
+            margin-bottom: 12px;
+        }
+
+        /*----------------------ecuaciones-------------*/
+        .var {
+            position: relative;
+            cursor: help;
+            padding: 0 3px;
+        }
+
+        .var:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            top: -38px;
+            left: 0;
+            background: #333;
+            color: white;
+            padding: 6px 10px;
+            font-size: 13px;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+
+        /*-----------------------cuadro ejercicio-------------------*/
+        .sliding-panel-section {
+            max-width: 900px;
+            margin: 0px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .panel-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background-color: #3498db;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .toggle-btn.rotated {
+            transform: rotate(180deg);
+        }
+
+        .panel-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+
+        .panel-content.expanded {
+            max-height: 2000px;
+            padding: 20px;
+        }
+
+        .problem-data {
+            margin-bottom: 25px;
+        }
+
+        .problem-data h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 8px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .data-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .data-value {
+            color: #e74c3c;
+            font-weight: 500;
+        }
+
+        .solution-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .step h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .step p {
+            margin-bottom: 10px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .equation {
+            background-color: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: "Times New Roman", serif;
+            font-style: italic;
+            text-align: center;
+            border-left: 4px solid #2ecc71;
+        }
+
+        @media (max-width: 768px) {
+            .sliding-panel-section {
+                margin: 20px auto;
+            }
+
+            .panel-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-content.expanded {
+                padding: 15px;
+            }
+        }
+    </style>
